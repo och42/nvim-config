@@ -28,8 +28,8 @@ require("ensure-lazy")
 require("lazy").setup("plugins", {
   change_detection = { enabled = false },
   ui = {
-    border = "rounded"
-  }
+    border = "rounded",
+  },
 })
 
 require("ctrl-g-copies-filename")
