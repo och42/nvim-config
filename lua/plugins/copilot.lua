@@ -34,7 +34,7 @@ return {
         },
         question_header = "  User ",
         answer_header = "  Copilot ",
-        model = "claude-sonnet-4",
+        model = "claude-sonnet-4.5",
         prompts = vim.tbl_deep_extend("force", require("CopilotChat.config.prompts"), {
           Commit2 = {
             prompt =
