@@ -1,6 +1,7 @@
 return {
   {
     "github/copilot.vim",
+    enabled = false,
     config = function()
       vim.keymap.set({ "n", "v" }, "<Space>as", "<cmd>Copilot panel<CR>", {
         desc = "Copilot suggestions",
@@ -16,6 +17,7 @@ return {
   },
   {
     "CopilotC-Nvim/CopilotChat.nvim",
+    enabled = false,
     branch = "main",
     dependencies = {
       { "nvim-lua/plenary.nvim" },
