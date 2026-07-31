@@ -45,6 +45,8 @@ return {
         vim.lsp.enable(server)
       end
 
+      require("plugins/lsp/ruby")
+
       require("mason").setup({
         ui = {
           border = "rounded",
