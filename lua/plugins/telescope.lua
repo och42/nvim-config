@@ -61,7 +61,7 @@ return {
 
     -- vim.keymap.set("n", "<Space>g", builtin.live_grep, { desc = " grep", additional_args = {"--hidden"} })
     vim.keymap.set("n", "<Space>g", function()
-      builtin.live_grep({ additional_args = {"--hidden"} })
+      builtin.live_grep({ additional_args = { "--hidden" } })
     end, { desc = " grep" })
 
     vim.keymap.set("n", "<Space>F", function()

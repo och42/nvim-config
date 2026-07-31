@@ -5,14 +5,14 @@ return {
     config = function()
       vim.keymap.set({ "n", "v" }, "<Space>as", "<cmd>Copilot panel<CR>", {
         desc = "Copilot suggestions",
-        silent = true
+        silent = true,
       })
-      vim.keymap.set('i', '<C-Enter>', 'copilot#Accept("\\<CR>")', {
+      vim.keymap.set("i", "<C-Enter>", 'copilot#Accept("\\<CR>")', {
         expr = true,
-        replace_keycodes = false
+        replace_keycodes = false,
       })
       vim.g.copilot_no_tab_map = true
-      vim.keymap.set('i', '<C-x>', '<Plug>(copilot-dismiss)')
+      vim.keymap.set("i", "<C-x>", "<Plug>(copilot-dismiss)")
     end,
   },
   {
@@ -39,9 +39,8 @@ return {
         model = "claude-sonnet-4.5",
         prompts = vim.tbl_deep_extend("force", require("CopilotChat.config.prompts"), {
           Commit2 = {
-            prompt =
-            "Write commit message for the change. Start subject line with a verb in imperative mood. In the body, explain why the change is made. Try to keep the subject line under 50 characters and wrap message body at 72 characters. Format as a gitcommit code block.",
-            sticky = '#gitdiff:staged',
+            prompt = "Write commit message for the change. Start subject line with a verb in imperative mood. In the body, explain why the change is made. Try to keep the subject line under 50 characters and wrap message body at 72 characters. Format as a gitcommit code block.",
+            sticky = "#gitdiff:staged",
           },
         }),
       }

@@ -12,14 +12,14 @@ return {
       "folke/lazydev.nvim",
     },
     config = function()
-      vim.api.nvim_create_autocmd('LspAttach', {
-        group = vim.api.nvim_create_augroup('kickstart-lsp-attach', { clear = true }),
+      vim.api.nvim_create_autocmd("LspAttach", {
+        group = vim.api.nvim_create_augroup("kickstart-lsp-attach", { clear = true }),
         callback = function(event)
           vim.keymap.set("n", "<C-k>", vim.lsp.buf.signature_help, { buffer = event.buf })
           vim.keymap.set("n", "<Space>ca", vim.lsp.buf.code_action, { buffer = event.buf, desc = " Code Action" })
           vim.keymap.set("n", "<Space>cf", vim.lsp.buf.format, { buffer = event.buf, desc = " Format" })
           vim.keymap.set("n", "<Space>cr", vim.lsp.buf.rename, { buffer = event.buf, desc = " Rename" })
-        end
+        end,
       })
 
       local servers = {
@@ -28,13 +28,13 @@ return {
             Lua = {
               workspace = { checkThirdParty = false },
             },
-          }
+          },
         },
       }
 
       -- nvim-cmp supports additional completion capabilities, so broadcast that to servers
       local client_capabilities = vim.lsp.protocol.make_client_capabilities()
-      local capabilities        = require("cmp_nvim_lsp").default_capabilities(client_capabilities)
+      local capabilities = require("cmp_nvim_lsp").default_capabilities(client_capabilities)
       vim.lsp.config("*", { capabilities = capabilities })
 
       for server, config in pairs(servers) do
@@ -47,8 +47,8 @@ return {
 
       require("mason").setup({
         ui = {
-          border = "rounded"
-        }
+          border = "rounded",
+        },
       })
       require("mason-lspconfig").setup({})
       require("lazydev").setup({

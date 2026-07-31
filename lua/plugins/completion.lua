@@ -7,12 +7,12 @@ return {
       require("luasnip").setup({
         ft_func = function()
           if vim.bo.filetype == "eruby" then
-            if string.match(vim.fn.expand('%:p'), "%.html%.erb$") then
-              return {"eruby", "html"}
+            if string.match(vim.fn.expand("%:p"), "%.html%.erb$") then
+              return { "eruby", "html" }
             end
           end
-          return {vim.bo.filetype}
-        end
+          return { vim.bo.filetype }
+        end,
       })
     end,
     dependencies = {

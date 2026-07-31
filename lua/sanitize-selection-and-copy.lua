@@ -1,4 +1,4 @@
-vim.keymap.set('v', '<Space><Space>', function()
+vim.keymap.set("v", "<Space><Space>", function()
   -- Get the selected text
   local start_pos = vim.fn.getpos("'<")
   local end_pos = vim.fn.getpos("'>")
@@ -14,7 +14,7 @@ vim.keymap.set('v', '<Space><Space>', function()
   )
 
   -- -- Join lines and sanitize
-  local text = table.concat(lines, ' ')
+  local text = table.concat(lines, " ")
   -- text = text:gsub('\\%s*\n%s*', ' ')   -- Remove trailing backslashes and following newlines
   -- text = text:gsub('%s+', ' ')          -- Replace multiple spaces with single space
   -- text = text:gsub('^%s+', '')          -- Trim leading spaces
@@ -22,9 +22,9 @@ vim.keymap.set('v', '<Space><Space>', function()
 
   -- Copy to unnamed register
   -- vim.fn.setreg('+', text)
-  vim.cmd.normal('<ESC>')  -- Optional: Show a message to confirm
-  vim.notify('Selection sanitized and copied to clipboard')
-end, { desc = 'Sanitize shell command and copy to clipboard' })
+  vim.cmd.normal("<ESC>") -- Optional: Show a message to confirm
+  vim.notify("Selection sanitized and copied to clipboard")
+end, { desc = "Sanitize shell command and copy to clipboard" })
 
 vim.notify([[
 hello \
