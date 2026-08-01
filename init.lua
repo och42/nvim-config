@@ -40,7 +40,6 @@ require("disable-word-search-jump")
 require("fenced-code-block")
 require("highlight-on-yank")
 require("i-shift-enter-inserts-newline-below")
-require("shift-enter-goes-upward")
 require("yank-visual-selection-to-system-clipboard")
 
 require("filetypes.go")
