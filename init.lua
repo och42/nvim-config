@@ -33,20 +33,11 @@ require("lazy").setup("plugins", {
   },
 })
 
-require("ctrl-g-copies-filename")
-require("ctrl-s-trims-whitespaces-and-saves-file")
-require("disable-spacebar-moves-cursor")
-require("disable-word-search-jump")
-require("fenced-code-block")
-require("highlight-on-yank")
-require("i-shift-enter-inserts-newline-below")
-require("yank-visual-selection-to-system-clipboard")
-
 require("filetypes.go")
 require("filetypes.json")
-
+require("keymaps")
+require("ui")
 require("netrw")
-require("tabline")
 
 -- Diagnostics
 vim.keymap.set("n", "<Space>dx", function()
