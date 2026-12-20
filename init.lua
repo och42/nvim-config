@@ -33,7 +33,6 @@ require("lazy").setup("plugins", {
   },
 })
 
-require("filetypes.go")
 require("filetypes.json")
 require("keymaps")
 require("ui")
