@@ -25,7 +25,9 @@ local function insert_line_below()
 end
 
 local function trim_whitespace_and_save()
+  local view = vim.fn.winsaveview()
   vim.cmd("keepjumps keeppatterns %s/\\s\\+$//e")
+  vim.fn.winrestview(view)
   vim.cmd.write()
 end
 
