@@ -1,13 +1,15 @@
-local partial = require("plenary.functional").partial
-
 return {
   "lewis6991/gitsigns.nvim",
 
   opts = {
     on_attach = function(bufnr)
       local gitsigns = require("gitsigns")
-      vim.keymap.set("n", "[c", partial(gitsigns.nav_hunk, "prev"))
-      vim.keymap.set("n", "]c", partial(gitsigns.nav_hunk, "next"))
+      vim.keymap.set("n", "[c", function()
+        gitsigns.nav_hunk("prev")
+      end)
+      vim.keymap.set("n", "]c", function()
+        gitsigns.nav_hunk("next")
+      end)
       vim.keymap.set("n", "<Space>cb", function()
         gitsigns.blame_line({ full = true })
       end, { desc = " Blame" })
