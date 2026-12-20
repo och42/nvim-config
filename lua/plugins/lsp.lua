@@ -54,7 +54,6 @@ return {
       })
       require("mason-lspconfig").setup({})
       require("lazydev").setup({
-        ft = "lua",
         enabled = true,
       })
     end,
