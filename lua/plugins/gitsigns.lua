@@ -5,10 +5,18 @@ return {
     on_attach = function(bufnr)
       local gitsigns = require("gitsigns")
       vim.keymap.set("n", "[c", function()
-        gitsigns.nav_hunk("prev")
+        if vim.wo.diff then
+          vim.cmd.normal({ vim.v.count1 .. "[c", bang = true })
+        else
+          gitsigns.nav_hunk("prev")
+        end
       end, { buffer = bufnr })
       vim.keymap.set("n", "]c", function()
-        gitsigns.nav_hunk("next")
+        if vim.wo.diff then
+          vim.cmd.normal({ vim.v.count1 .. "]c", bang = true })
+        else
+          gitsigns.nav_hunk("next")
+        end
       end, { buffer = bufnr })
       vim.keymap.set("n", "<Space>cb", function()
         gitsigns.blame_line({ full = true })
