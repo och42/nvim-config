@@ -61,11 +61,14 @@ return {
 
     -- vim.keymap.set("n", "<Space>g", builtin.live_grep, { desc = " grep", additional_args = {"--hidden"} })
     vim.keymap.set("n", "<Space>g", function()
-      builtin.live_grep({ additional_args = { "--hidden" } })
+      builtin.live_grep({ additional_args = { "--hidden" }, glob_pattern = "!**/.git/*" })
     end, { desc = " grep" })
 
     vim.keymap.set("n", "<Space>F", function()
-      builtin.find_files({ hidden = true })
+      builtin.find_files({
+        hidden = true,
+        find_command = { "rg", "--files", "--color", "never", "--glob", "!**/.git/*" },
+      })
     end, { desc = " Search Filesystem (include hidden)" })
     vim.keymap.set("n", "<Space>W", function()
       builtin.grep_string({ search = vim.fn.expand("<cWORD>") })
