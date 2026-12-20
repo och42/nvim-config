@@ -17,12 +17,3 @@ vim.keymap.set("i", "<S-CR>", lib.insert_line_below, { noremap = true, silent = 
 vim.keymap.set("x", "y", function()
   return vim.v.register == '"' and '"+y' or "y"
 end, { expr = true, desc = "Yank to system clipboard" })
-
--- Highlight yanked text
-vim.api.nvim_create_autocmd("TextYankPost", {
-  callback = function()
-    vim.highlight.on_yank()
-  end,
-  group = vim.api.nvim_create_augroup("YankHighlight", { clear = true }),
-})
-
