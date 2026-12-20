@@ -14,7 +14,9 @@ vim.keymap.set("i", "<C-b>", lib.insert_fenced_code_block, { noremap = true, sil
 -- Shift+Enter inserts new line below cursor [INSERT]
 vim.keymap.set("i", "<S-CR>", lib.insert_line_below, { noremap = true, silent = true })
 -- Copy selected text to system clipboard [VISUAL]
-vim.keymap.set("x", "y", '"+y', { desc = "Yank to system clipboard" })
+vim.keymap.set("x", "y", function()
+  return vim.v.register == '"' and '"+y' or "y"
+end, { expr = true, desc = "Yank to system clipboard" })
 
 -- Highlight yanked text
 vim.api.nvim_create_autocmd("TextYankPost", {
