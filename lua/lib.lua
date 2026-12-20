@@ -12,7 +12,7 @@ local function insert_fenced_code_block()
   vim.cmd("startinsert")
 end
 
-local function insert_line_below()
+local function insert_line_above()
   local row, _ = unpack(vim.api.nvim_win_get_cursor(0))
   -- Insert a newline above the current line
   vim.api.nvim_buf_set_lines(0, row - 1, row - 1, false, { "" })
@@ -29,6 +29,6 @@ end
 
 return {
   insert_fenced_code_block = insert_fenced_code_block,
-  insert_line_below = insert_line_below,
+  insert_line_above = insert_line_above,
   trim_whitespace_and_save = trim_whitespace_and_save,
 }

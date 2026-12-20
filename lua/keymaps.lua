@@ -11,8 +11,8 @@ vim.keymap.set("n", "*", ":keepjumps normal! mi*`i<CR>")
 vim.keymap.set("n", "g*", ":keepjumps normal! mig*`i<CR>")
 -- Ctrl-B inserts fenced code block [INSERT]
 vim.keymap.set("i", "<C-b>", lib.insert_fenced_code_block, { noremap = true, silent = true })
--- Shift+Enter inserts new line below cursor [INSERT]
-vim.keymap.set("i", "<S-CR>", lib.insert_line_below, { noremap = true, silent = true })
+-- Shift+Enter inserts new line above cursor [INSERT]
+vim.keymap.set("i", "<S-CR>", lib.insert_line_above, { noremap = true, silent = true })
 -- Copy selected text to system clipboard [VISUAL]
 vim.keymap.set("x", "y", function()
   return vim.v.register == '"' and '"+y' or "y"
