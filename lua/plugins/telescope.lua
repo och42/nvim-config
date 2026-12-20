@@ -49,7 +49,7 @@ return {
 
     vim.keymap.set("n", "<Space>/", builtin.current_buffer_fuzzy_find, { desc = " fuzzy search" })
     vim.keymap.set("n", "<Space>B", builtin.buffers, { desc = " Search Buffers (all tabs)" })
-    vim.keymap.set("n", "<Space>S", builtin.lsp_workspace_symbols, { desc = " Search Symbols (workspace)" })
+    vim.keymap.set("n", "<Space>S", builtin.lsp_dynamic_workspace_symbols, { desc = " Search Symbols (workspace)" })
     vim.keymap.set("n", "<Space>:", builtin.command_history, { desc = " Search Commands History" })
     vim.keymap.set("n", "<Space>f", builtin.find_files, { desc = " Search Filesystem" })
     vim.keymap.set("n", "<Space>h", builtin.help_tags, { desc = " Search Help" })
