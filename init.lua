@@ -37,6 +37,8 @@ require("lazy").setup("plugins", {
 })
 
 require("filetypes.json")
+require("filetypes.yaml")
+require("filetypes.helm")
 require("keymaps")
 require("ui")
 require("netrw")
