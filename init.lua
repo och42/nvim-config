@@ -31,6 +31,7 @@ vim.wo.signcolumn = "yes"
 require("ensure-lazy")
 require("lazy").setup("plugins", {
   change_detection = { enabled = false },
+  rocks = { enabled = false },
   ui = {
     border = "rounded",
   },
